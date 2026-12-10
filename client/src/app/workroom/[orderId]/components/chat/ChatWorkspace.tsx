@@ -61,7 +61,7 @@ export default function ChatWorkspace() {
 
     // Convert shared chat messages to workroom format with strict deduplication
     const displayMessages = React.useMemo(() => {
-        const sourceMessages = chatMessages && chatMessages.length > 0 ? chatMessages : (storeMessages || []);
+        const sourceMessages: any[] = chatMessages && chatMessages.length > 0 ? chatMessages : (storeMessages || []);
         const seenIds = new Set<string>();
         const seenFingerprints = new Set<string>();
         const deduplicatedRaw: any[] = [];
