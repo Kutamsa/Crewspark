@@ -4,8 +4,8 @@ FROM node:20-alpine AS base
 # Development/Build stage
 FROM base AS builder
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
+COPY package*.json .npmrc* ./
+RUN npm install --legacy-peer-deps
 COPY . .
 RUN npm run build
 
@@ -14,8 +14,8 @@ FROM base AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
-COPY package*.json ./
-RUN npm install --only=production
+COPY package*.json .npmrc* ./
+RUN npm install --omit=dev --legacy-peer-deps
 
 COPY --from=builder /app/dist ./dist
 
