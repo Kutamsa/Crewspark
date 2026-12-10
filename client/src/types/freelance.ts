@@ -169,6 +169,7 @@ export interface FreelanceProject {
   durationDays?: number;
   budgetType?: 'fixed' | 'hourly';
   proposalCount?: number;
+  viewCount?: number;
   coverImage?: string;
   attachments?: (string | { url?: string; name?: string; [key: string]: any })[];
   links?: string[];
