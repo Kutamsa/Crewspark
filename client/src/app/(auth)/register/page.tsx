@@ -8,6 +8,7 @@ import { FcGoogle } from 'react-icons/fc';
 import { FaArrowRight } from 'react-icons/fa';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import { IoAlertCircleOutline, IoCheckmarkCircle, IoChevronDown } from 'react-icons/io5';
+import { ChevronLeft } from 'lucide-react';
 import { toast } from 'sonner';
 import { freelanceApi } from '@/lib/freelance-api';
 import EmailVerificationModal from '@/app/onboarding/client/components/EmailVerificationModal';
@@ -314,13 +315,14 @@ function RegisterContent() {
     return (
         <div className="w-full h-full flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-12 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             <div className="w-full max-w-[440px] flex flex-col my-auto py-4">
-                {/* Back button */}
+                {/* Back to Home button */}
                 <button
                     type="button"
-                    onClick={() => router.back()}
-                    className="text-gray-400 hover:text-gray-600 font-medium text-xs sm:text-sm flex items-center gap-1.5 mb-3 sm:mb-4 transition-colors self-start cursor-pointer"
+                    onClick={() => router.push('/')}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100 hover:border-slate-300 text-slate-700 hover:text-slate-900 font-semibold text-xs sm:text-sm transition-all self-start cursor-pointer mb-4 sm:mb-5 shadow-2xs"
                 >
-                    <span className="text-base font-light">&lt;</span> Back
+                    <ChevronLeft size={15} className="text-slate-500" />
+                    <span>Back to Home</span>
                 </button>
 
                 {/* Title */}
@@ -454,15 +456,15 @@ function RegisterContent() {
                             }`}
                         >
                             {/* Country Code Dropdown Trigger */}
-                            <div className="relative" ref={countryDropdownRef}>
+                            <div className="relative shrink-0" ref={countryDropdownRef}>
                                 <button
                                     type="button"
                                     onClick={() => setIsCountryDropdownOpen(!isCountryDropdownOpen)}
-                                    className="flex items-center gap-1.5 px-3 py-2.5 sm:py-3 border-r border-gray-200 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-l-xl transition-colors cursor-pointer shrink-0"
+                                    className="flex items-center gap-1.5 px-3 py-2.5 sm:py-3 border-r border-gray-200 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-l-xl transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                                 >
-                                    <span>{selectedCountry.flag}</span>
-                                    <span>{selectedCountry.code}</span>
-                                    <IoChevronDown className={`text-xs text-gray-400 transition-transform ${isCountryDropdownOpen ? 'rotate-180' : ''}`} />
+                                    <span className="shrink-0">{selectedCountry.flag}</span>
+                                    <span className="shrink-0">{selectedCountry.code}</span>
+                                    <IoChevronDown className={`text-xs text-gray-400 shrink-0 transition-transform ${isCountryDropdownOpen ? 'rotate-180' : ''}`} />
                                 </button>
 
                                 {/* Country Dropdown Menu */}

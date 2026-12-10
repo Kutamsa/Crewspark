@@ -177,18 +177,18 @@ export default function TopFreelancersSection() {
                 <div
                   key={freelancer.id}
                   onClick={() => router.push(`/profile/seller/${freelancer.id}`)}
-                  className="bg-[#dcecfe]/80 dark:bg-zinc-900 border border-[#c2ddfd] dark:border-zinc-800 hover:border-[#60a5fa] dark:hover:border-[#60a5fa] rounded-2xl p-4 sm:p-6 shadow-xs hover:shadow-md transition-all flex flex-col lg:flex-row gap-4 sm:gap-6 justify-between items-start cursor-pointer group relative"
+                  className="bg-gradient-to-r from-[#F0F4FF] via-[#F6F8FF] to-[#EEF2FF] dark:bg-zinc-900 dark:from-zinc-900 dark:to-zinc-900 border border-[#D4DEFA] dark:border-zinc-800 hover:border-indigo-400 dark:hover:border-[#60a5fa] rounded-2xl p-4 sm:p-6 shadow-xs hover:shadow-md transition-all flex flex-col lg:flex-row gap-4 sm:gap-6 justify-between items-start cursor-pointer group relative"
                 >
                   {/* Bookmark Button: Pinned to top-right on mobile, static in right column on lg+ */}
                   <div className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 lg:hidden z-10">
                     <button
                       onClick={(e) => toggleSave(freelancer.id, e)}
-                      className="p-1.5 rounded-full bg-white/80 dark:bg-zinc-800/80 text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 shadow-2xs cursor-pointer"
+                      className="p-1.5 rounded-full bg-white/90 dark:bg-zinc-800/80 text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 shadow-2xs cursor-pointer"
                       title="Save Profile"
                     >
                       <Bookmark
                         size={16}
-                        className={isSaved ? "fill-[#6941C6] text-[#6941C6]" : "text-slate-400"}
+                        className={isSaved ? "fill-indigo-600 text-indigo-600" : "text-slate-400"}
                       />
                     </button>
                   </div>
@@ -270,16 +270,16 @@ export default function TopFreelancersSection() {
                           {freelancer.skills.slice(0, 4).map((skill: { name: string; score: number }) => (
                             <span
                               key={skill.name}
-                              className="inline-flex items-center rounded-md bg-white dark:bg-cyan-950/70 text-[#0369A1] dark:text-cyan-300 border border-[#bae6fd] dark:border-cyan-800 text-[11px] font-semibold px-2 py-0.5 gap-1.5 shadow-2xs"
+                              className="inline-flex items-center rounded-md bg-white dark:bg-cyan-950/70 text-slate-800 dark:text-cyan-300 border border-indigo-200/80 dark:border-cyan-800 text-[11px] font-semibold px-2 py-0.5 gap-1.5 shadow-2xs"
                             >
                               <span>{skill.name}</span>
-                              <span className="text-[9.5px] font-bold opacity-85 bg-[#E0F2FE] dark:bg-cyan-900 px-1 rounded">
+                              <span className="text-[9.5px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 dark:bg-cyan-900 px-1 rounded">
                                 {skill.score}
                               </span>
                             </span>
                           ))}
                           {freelancer.skills.length > 4 && (
-                            <span className="inline-flex items-center rounded-md bg-white/80 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-[#c2ddfd] dark:border-zinc-700 text-[10.5px] font-bold px-2 py-0.5 shadow-2xs">
+                            <span className="inline-flex items-center rounded-md bg-white/90 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-indigo-200/70 dark:border-zinc-700 text-[10.5px] font-bold px-2 py-0.5 shadow-2xs">
                               +{freelancer.skills.length - 4}
                             </span>
                           )}
@@ -296,7 +296,7 @@ export default function TopFreelancersSection() {
                   </div>
 
                   {/* Right Column: Metadata Details & Actions */}
-                  <div className="w-full lg:w-60 shrink-0 border-t border-[#c2ddfd]/60 dark:border-zinc-800 pt-3 mt-1 lg:border-t-0 lg:border-l lg:border-slate-200/80 lg:dark:border-zinc-800 lg:pt-0 lg:mt-0 lg:pl-6 space-y-2.5 text-xs text-slate-600 dark:text-zinc-400">
+                  <div className="w-full lg:w-60 shrink-0 border-t border-indigo-200/60 dark:border-zinc-800 pt-3 mt-1 lg:border-t-0 lg:border-l lg:border-indigo-200/70 lg:dark:border-zinc-800 lg:pt-0 lg:mt-0 lg:pl-6 space-y-2.5 text-xs text-slate-600 dark:text-zinc-400">
                     {/* Top Action Buttons (Save Bookmark - Desktop only) */}
                     <div className="hidden lg:flex items-center justify-end gap-2 mb-1">
                       <button
@@ -306,7 +306,7 @@ export default function TopFreelancersSection() {
                       >
                         <Bookmark
                           size={16}
-                          className={isSaved ? "fill-[#6941C6] text-[#6941C6]" : "text-slate-400"}
+                          className={isSaved ? "fill-indigo-600 text-indigo-600" : "text-slate-400"}
                         />
                       </button>
                     </div>

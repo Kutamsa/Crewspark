@@ -284,17 +284,6 @@ export function usePushNotifications(options?: UsePushNotificationsOptions) {
     useEffect(() => {
         if (!session?.user) return; // Only after authenticated
 
-        // Fetch default ringtone on mount to avoid delay when a call comes in
-        apiClient.get('/ringtones/default')
-            .then(res => {
-                if (res.data?.fileUrl) {
-                    import('@/lib/audioManager').then(({ globalAudioManager }) => {
-                        globalAudioManager.setDefaultUrl(res.data.fileUrl);
-                    });
-                }
-            })
-            .catch(err => console.warn('[FCM] Failed to fetch default ringtone:', err));
-
         if (!isFirebaseConfigured) return;
         if (typeof window === 'undefined') return;
 

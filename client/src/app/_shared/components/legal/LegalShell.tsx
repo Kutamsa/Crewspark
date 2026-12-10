@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Printer } from "lucide-react";
+import { Printer, ArrowLeft } from "lucide-react";
+import Navbar from "@/app/freelance-landing/components/Navbar";
 
 interface LegalShellProps {
   title: string;
@@ -37,27 +38,37 @@ export default function LegalShell({
 
   return (
     <div className="min-h-screen bg-white dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 font-plus-jakarta pb-24">
+      <Navbar />
       {/* Top Document Switcher Sub-nav */}
       <div className="border-b border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-900/50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 py-2.5 overflow-x-auto">
-          <nav className="flex items-center gap-6">
-            {LEGAL_TABS.map((tab) => {
-              const isActive = pathname === tab.href;
-              return (
-                <Link
-                  key={tab.href}
-                  href={tab.href}
-                  className={`text-xs sm:text-sm font-semibold pb-1 border-b-2 transition-colors whitespace-nowrap ${
-                    isActive
-                      ? "border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400 font-bold"
-                      : "border-transparent text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200"
-                  }`}
-                >
-                  {tab.label}
-                </Link>
-              );
-            })}
-          </nav>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 py-3.5 overflow-x-auto">
+          <div className="flex items-center gap-6">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-zinc-300 hover:text-[#0052ff] dark:hover:text-blue-400 transition-colors whitespace-nowrap shrink-0 pr-4 border-r border-slate-200 dark:border-zinc-700"
+            >
+              <ArrowLeft size={14} />
+              <span>Home</span>
+            </Link>
+            <nav className="flex items-center gap-6">
+              {LEGAL_TABS.map((tab) => {
+                const isActive = pathname === tab.href;
+                return (
+                  <Link
+                    key={tab.href}
+                    href={tab.href}
+                    className={`text-xs sm:text-sm font-semibold pb-1 border-b-2 transition-colors whitespace-nowrap ${
+                      isActive
+                        ? "border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400 font-bold"
+                        : "border-transparent text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200"
+                    }`}
+                  >
+                    {tab.label}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
 
           <button
             onClick={handlePrint}

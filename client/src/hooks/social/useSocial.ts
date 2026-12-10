@@ -93,28 +93,8 @@ export const useSocial = create<SocialState>((set, get) => ({
     },
 
     fetchFollowingIds: async () => {
-        try {
-            const { data } = await withRetry(() =>
-                apiClient.get<string[]>("/social/following-ids")
-            );
-            set({ followingIds: new Set(data) });
-            return true;
-        } catch (err: any) {
-            const isNetworkError = !err.response;
-            const message = err?.response?.data?.message ?? err?.message ?? "Unknown error";
-            console.error("Could not load following IDs:", message);
-            
-            // Only show user-facing toast for network errors (backend unreachable)
-            // since auth errors (401) are handled by the interceptor and other 
-            // errors are expected in various UI states
-            if (isNetworkError) {
-                toast.error(
-                    "Unable to connect to the backend. Please ensure the server is running.",
-                    { duration: 5000 }
-                );
-            }
-            return false;
-        }
+        set({ followingIds: new Set() });
+        return true;
     },
 
     toggleFollow: async (userId: string) => {

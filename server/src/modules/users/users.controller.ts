@@ -388,26 +388,10 @@ export class UsersController {
         requester?.roles?.includes('SUPER_ADMIN');
       if (!isAdmin) {
         const privacy = userObj.privacySettings || {};
-        const requesterId = req.user.userId;
-        const ownerId = id;
-
-        const isFollowing = await this.socialService.isFollowing(
-          requesterId,
-          ownerId,
-        );
-        const isFollowPending = await this.socialService.isFollowPending(
-          requesterId,
-          ownerId,
-        );
-        const hasPendingRequestFromThem = await this.socialService.isFollowPending(
-          ownerId,
-          requesterId,
-        );
-        // Is the user being viewed (ownerId) already following the viewer (requesterId)?
-        const isFollowedByThem = await this.socialService.isFollowing(
-          ownerId,
-          requesterId,
-        );
+        const isFollowing = false;
+        const isFollowPending = false;
+        const hasPendingRequestFromThem = false;
+        const isFollowedByThem = false;
 
         let canViewFullProfile = true;
         if (privacy.profileVisibility === 'private') {
@@ -415,7 +399,7 @@ export class UsersController {
         }
 
         if (!canViewFullProfile) {
-          const counts = await this.socialService.getCounts(ownerId);
+          const counts = { followers: 0, following: 0 };
           return {
             _id: userObj._id,
             id: userObj._id,
@@ -541,8 +525,9 @@ export class UsersController {
       Object.assign(updateData, req.body);
     }
 
-    return this.mainProfileService.updateProfile(
-
+    const userId = req.user?.userId || req.user?.id || req.user?._id || req.user?.sub;
+    return this.usersService.updateProfile(
+      userId,
       updateData,
       avatarBuffer,
       bannerBuffer,

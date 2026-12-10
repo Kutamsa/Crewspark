@@ -423,11 +423,7 @@ export class MessagesService implements OnModuleInit {
         'firstName lastName name avatar email username',
       );
 
-      if (savedMessage.postId) await savedMessage.populate('postId');
-      if (savedMessage.courseId) await savedMessage.populate('courseId');
-      if (savedMessage.jobId) await savedMessage.populate('jobId');
       if (savedMessage.gigId) await savedMessage.populate('gigId');
-      if (savedMessage.snippetId) await savedMessage.populate('snippetId');
 
       // Populate replyTo so socket broadcast includes full reply preview
       if (savedMessage.replyTo) {
@@ -537,12 +533,7 @@ export class MessagesService implements OnModuleInit {
         .sort({ createdAt: -1 })
         .limit(PAGE_SIZE + 1)
         .populate('senderId', 'firstName lastName name avatar email')
-        .populate('storyId')
-        .populate('postId')
-        .populate('courseId')
-        .populate('jobId')
         .populate('gigId')
-        .populate('snippetId')
         .populate({
           path: 'replyTo',
           select: 'content senderId attachments type isEncrypted initializationVector encryptionKeyId',

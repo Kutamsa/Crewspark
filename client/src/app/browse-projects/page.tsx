@@ -374,9 +374,9 @@ interface ProjectDisplayItem {
         </div>
 
         {/* 2-COLUMN MAIN LAYOUT */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" ref={projectListRef}>
-          {/* LEFT ACCORDION FILTERS SIDEBAR (4 Cols) */}
-          <aside className="lg:col-span-4 space-y-4 sticky top-24">
+        <div className="flex flex-col lg:flex-row gap-8 items-start" ref={projectListRef}>
+          {/* LEFT ACCORDION FILTERS SIDEBAR */}
+          <aside className="w-full lg:w-72 shrink-0 space-y-4 lg:sticky lg:top-24">
             {/* Search Input Box */}
             <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-2xl p-4 shadow-xs">
               <div className="relative">
@@ -574,8 +574,8 @@ interface ProjectDisplayItem {
             </button>
           </aside>
 
-          {/* RIGHT PROJECT CARDS SECTION (8 Cols) */}
-          <section className="lg:col-span-8 space-y-4">
+          {/* RIGHT PROJECT CARDS SECTION */}
+          <section className="flex-1 w-full min-w-0 space-y-4">
             {/* Top Toolbar Row */}
             <div className="flex items-center justify-between gap-4 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-2xl px-5 py-3.5 shadow-xs">
               <div className="text-xs font-bold text-slate-500 dark:text-zinc-400">

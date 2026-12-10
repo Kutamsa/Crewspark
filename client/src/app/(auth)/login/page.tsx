@@ -10,6 +10,7 @@ import { FcGoogle } from 'react-icons/fc';
 import { FaArrowRight } from 'react-icons/fa';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import { IoAlertCircleOutline } from 'react-icons/io5';
+import { ChevronLeft } from 'lucide-react';
 import { useUnsavedChanges } from '@/hooks/useUnsavedChanges';
 import ConfirmationModal from '@/components/ui/ConfirmationModal';
 import { loginSchema, LoginFormValues } from '@/lib/validations/auth';
@@ -210,22 +211,19 @@ const LoginContent: React.FC = () => {
                 {/* ─── Panel 1: Login Form ─── */}
                 <div className="w-1/2 h-full flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-12 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                     <div className="w-full max-w-[440px] flex flex-col my-auto py-4">
-                        <button type="button" onClick={() => {
-                            router.back()
-                            setTimeout(() => {
-                                window.scrollTo({
-                                    top: 0,
-                                    behavior: "smooth"
-                                })
-                            }, 100)
-                        }} className="text-gray-400 hover:text-gray-600 font-medium text-xs sm:text-sm flex items-center gap-1.5 mb-3 sm:mb-4 transition-colors self-start cursor-pointer">
-                            <span className="text-base font-light">&lt;</span> Back
+                        <button
+                            type="button"
+                            onClick={() => router.push('/')}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-slate-100 hover:border-slate-300 text-slate-700 hover:text-slate-900 font-semibold text-xs sm:text-sm transition-all self-start cursor-pointer mb-4 sm:mb-5 shadow-2xs"
+                        >
+                            <ChevronLeft size={15} className="text-slate-500" />
+                            <span>Back to Home</span>
                         </button>
 
                         <h2 className="text-2xl sm:text-[28px] font-bold text-gray-900 mb-1 tracking-tight">Welcome back, 👋</h2>
                         <p className="text-gray-500 text-xs sm:text-sm mb-1">Login to your CrewSpark account to continue.</p>
                         <p className="text-[#6366F1] font-semibold text-[11px] sm:text-xs mb-4 sm:mb-5">
-                            Already have an CrewSpark account? Sign in using your existing email and password.
+                            Already have a CrewSpark account? Sign in using your existing email and password.
                         </p>
 
                         <button

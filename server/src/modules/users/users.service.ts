@@ -324,6 +324,71 @@ export class UsersService {
   }
 
 
+  async updateProfile(
+    userId: string,
+    updateData: Record<string, any>,
+    avatarBuffer?: Buffer | null,
+    bannerBuffer?: Buffer | null,
+    jobsAvatarBuffer?: Buffer | null,
+  ): Promise<UserDocument> {
+    if (!isValidObjectId(userId)) {
+      throw new BadRequestException('Invalid user ID format');
+    }
+
+    const patch: Record<string, any> = {};
+    const allowedFields = [
+      'firstName',
+      'lastName',
+      'username',
+      'bio',
+      'professionalHeadline',
+      'city',
+      'state',
+      'country',
+      'pinCode',
+      'location',
+      'website',
+      'skills',
+      'privacySettings',
+      'avatar',
+      'banner',
+      'employerData',
+      'languages',
+      'timezone',
+    ];
+
+    for (const key of allowedFields) {
+      if (updateData?.[key] !== undefined) {
+        patch[key] = updateData[key];
+      }
+    }
+
+    if (avatarBuffer && avatarBuffer.length > 0) {
+      const res: any = await this.cloudinaryService.uploadFile(avatarBuffer, 'avatars', 'image');
+      if (res?.secure_url) patch.avatar = res.secure_url;
+    }
+    if (bannerBuffer && bannerBuffer.length > 0) {
+      const res: any = await this.cloudinaryService.uploadFile(bannerBuffer, 'banners', 'image');
+      if (res?.secure_url) patch.banner = res.secure_url;
+    }
+    if (jobsAvatarBuffer && jobsAvatarBuffer.length > 0) {
+      const res: any = await this.cloudinaryService.uploadFile(jobsAvatarBuffer, 'avatars', 'image');
+      if (res?.secure_url) patch.jobsAvatar = res.secure_url;
+    }
+
+    const updated = await this.userModel.findByIdAndUpdate(
+      userId,
+      { $set: patch },
+      { new: true },
+    );
+    if (!updated) {
+      throw new NotFoundException('User not found');
+    }
+
+    await this.redisService.del(`user:profile:${userId}`).catch(() => {});
+    return updated;
+  }
+
   async getTeamMembers() {
     const teamMembers = await this.userModel
       .find({

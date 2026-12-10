@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { Star, CheckCircle2 } from "lucide-react";
 
 export default function HeroSection() {
   return (
@@ -51,24 +52,52 @@ export default function HeroSection() {
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-5 sm:gap-8 text-[11px] sm:text-[12px] font-medium text-slate-400 tracking-wide">
-              <span>Avg. first proposal</span>
-              <span>Client satisfaction</span>
-              <span>Projects completed</span>
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 sm:gap-10">
+              <div className="flex flex-col">
+                <span className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">&lt; 15 min</span>
+                <span className="text-[11px] sm:text-[12px] font-medium text-slate-400 tracking-wide">Avg. first proposal</span>
+              </div>
+              <div className="w-px h-8 bg-slate-200 hidden sm:block" />
+              <div className="flex flex-col">
+                <span className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">99.2%</span>
+                <span className="text-[11px] sm:text-[12px] font-medium text-slate-400 tracking-wide">Client satisfaction</span>
+              </div>
+              <div className="w-px h-8 bg-slate-200 hidden sm:block" />
+              <div className="flex flex-col">
+                <span className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">1,200+</span>
+                <span className="text-[11px] sm:text-[12px] font-medium text-slate-400 tracking-wide">Projects completed</span>
+              </div>
             </div>
           </div>
 
-          {/* RIGHT COLUMN — image, HIDDEN on mobile only, VISIBLE on md+ */}
-          <div className="hidden md:flex w-full md:w-[54%] absolute right-0 bottom-0 h-full pointer-events-none justify-end items-end pr-8 lg:pr-20 z-20">
-            <Image
-              src="/freelance/hero-expert.png"
-              alt="Freelance expert"
-              width={864}
-              height={1152}
-              className="object-contain object-bottom w-auto h-[95%] origin-bottom"
-              priority
-              unoptimized
-            />
+          {/* RIGHT COLUMN — image + floating trust cards, HIDDEN on mobile only, VISIBLE on md+ */}
+          <div className="hidden md:flex w-full md:w-[54%] absolute right-0 bottom-0 h-full pointer-events-none justify-end items-end pr-8 lg:pr-24 xl:pr-32 z-20">
+            <div className="relative h-full flex items-end justify-end">
+              {/* Floating Card: Verified Expert Badge */}
+              <div className="hidden lg:flex items-center gap-2.5 bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-[0_14px_40px_-10px_rgba(15,23,42,0.12)] rounded-2xl px-3.5 py-2.5 absolute -left-24 xl:-left-28 bottom-[16%] z-30">
+                <div className="flex items-center gap-1 bg-amber-50 border border-amber-100 text-amber-600 px-2 py-1 rounded-lg text-xs font-bold">
+                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                  <span>4.9</span>
+                </div>
+                <div className="flex flex-col pr-1">
+                  <div className="flex items-center gap-1">
+                    <span className="text-[12px] font-bold text-slate-900">Vetted Experts</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0052ff]" />
+                  </div>
+                  <span className="text-[10.5px] font-medium text-slate-500">Top 5% curated talent</span>
+                </div>
+              </div>
+
+              <Image
+                src="/freelance/hero-expert.png"
+                alt="Freelance expert"
+                width={864}
+                height={1152}
+                className="object-contain object-bottom w-auto h-[95%] origin-bottom"
+                priority
+                unoptimized
+              />
+            </div>
           </div>
 
         </div>

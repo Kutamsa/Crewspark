@@ -133,9 +133,7 @@ export class ConversationsService implements OnModuleInit {
             'participants.userId',
             'firstName lastName username avatar email',
           )
-          .populate('lastMessage')
-          .populate('communityId', 'name avatar')
-          .exec();
+          .populate('lastMessage')          .exec();
         if (existing) {
           // If existing freelance conversation doesn't have role markers, update them if known
           if (moduleScope === ModuleScope.FREELANCE && !(existing as any).clientUserId && !(existing as any).sellerUserId) {
@@ -224,9 +222,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     if (this.messagingGateway?.server && populated) {
       const populatedObj = (populated as any).toObject
@@ -445,9 +441,7 @@ export class ConversationsService implements OnModuleInit {
       .populate(
         'participants.userId',
         'firstName lastName username avatar email employerData roles role',
-      )
-      .populate('communityId', 'name avatar')
-      .populate({
+      )      .populate({
         path: 'freelanceOrderId',
         select: 'title status totalAmount currency orderDisplayId milestones gigId clientId freelancerId',
         populate: [
@@ -652,9 +646,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     return updated as any;
   }
@@ -713,9 +705,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email employerData roles role',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     return updated as any;
   }
@@ -730,9 +720,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email employerData roles role',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .populate({
+      .populate('lastMessage')      .populate({
         path: 'freelanceOrderId',
         select: 'title status totalAmount currency orderDisplayId milestones gigId clientId freelancerId',
         populate: [
@@ -1000,9 +988,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
   }
 
   async resetLastMessageIfNeeded(conversationId: string, deletedMessageId: string) {
@@ -1070,9 +1056,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     if (this.messagingGateway?.server && updated) {
       this.messagingGateway.server
@@ -1115,9 +1099,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     if (this.messagingGateway?.server && updated) {
       this.messagingGateway.server
@@ -1147,9 +1129,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     if (this.messagingGateway?.server && updated) {
       this.messagingGateway.server
@@ -1374,9 +1354,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     if (!populated)
       throw new NotFoundException('Failed to retrieve populated conversation');
@@ -1601,9 +1579,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     if (!populated) {
       throw new NotFoundException('Failed to retrieve populated conversation');
@@ -1780,9 +1756,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     // Notify participants via socket
     if (this.messagingGateway?.server && populated) {
@@ -1844,9 +1818,7 @@ export class ConversationsService implements OnModuleInit {
           'participants.userId',
           'firstName lastName username avatar email',
         )
-        .populate('lastMessage')
-        .populate('communityId', 'name avatar')
-        .exec();
+        .populate('lastMessage')        .exec();
       return populated as any;
     }
 
@@ -1868,9 +1840,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     if (this.messagingGateway?.server && populated) {
       this.messagingGateway.server
@@ -1906,9 +1876,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     // Broadcast update only to this user
     if (this.messagingGateway?.server && updated) {
@@ -1954,9 +1922,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     if (this.messagingGateway?.server && updated) {
       updated.participants.forEach((p) => {
@@ -2015,9 +1981,7 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email',
       )
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     if (this.messagingGateway?.server) {
       this.messagingGateway.server
@@ -2156,9 +2120,7 @@ export class ConversationsService implements OnModuleInit {
     const populated = await this.conversationModel
       .findById(conversationId)
       .populate('participants.userId', 'firstName lastName username avatar email')
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     if (this.messagingGateway?.server && populated) {
       populated.participants.forEach((p) => {
@@ -2194,9 +2156,7 @@ export class ConversationsService implements OnModuleInit {
     const populated = await this.conversationModel
       .findById(conversationId)
       .populate('participants.userId', 'firstName lastName username avatar email')
-      .populate('lastMessage')
-      .populate('communityId', 'name avatar')
-      .exec();
+      .populate('lastMessage')      .exec();
 
     if (this.messagingGateway?.server && populated) {
       populated.participants.forEach((p) => {

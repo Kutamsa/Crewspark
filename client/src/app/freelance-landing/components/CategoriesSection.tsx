@@ -27,7 +27,8 @@ const ALL_CATEGORIES = [
     slug: "programming-tech",
     desc: "Web, Software & Mobile Apps",
     count: "60,000+ services",
-    color: "bg-blue-50 text-[#0066FF] dark:bg-blue-950/60 dark:text-blue-400 border-blue-100 dark:border-blue-900/50",
+    color: "bg-white text-[#0066FF] dark:bg-blue-950/60 dark:text-blue-400 border-blue-200/70 dark:border-blue-900/50",
+    cardBg: "bg-gradient-to-br from-blue-50/90 to-indigo-50/60 border-blue-200/80 hover:border-blue-400",
     tags: ["Web Dev", "React & Next.js", "Python", "Mobile Apps", "Custom APIs"],
   },
   {
@@ -36,7 +37,8 @@ const ALL_CATEGORIES = [
     slug: "graphics-design",
     desc: "UI/UX, Logos & Art Direction",
     count: "82,000+ services",
-    color: "bg-purple-50 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400 border-purple-100 dark:border-purple-900/50",
+    color: "bg-white text-purple-600 dark:bg-purple-950/60 dark:text-purple-400 border-purple-200/70 dark:border-purple-900/50",
+    cardBg: "bg-gradient-to-br from-purple-50/90 to-fuchsia-50/60 border-purple-200/80 hover:border-purple-400",
     tags: ["UI/UX Design", "Logo Design", "Design Systems", "Illustration", "Brand Guides"],
   },
   {
@@ -45,7 +47,8 @@ const ALL_CATEGORIES = [
     slug: "ai-services",
     desc: "LLMs, Prompts & AI Workflows",
     count: "24,000+ services",
-    color: "bg-cyan-50 text-cyan-600 dark:bg-cyan-950/60 dark:text-cyan-400 border-cyan-100 dark:border-cyan-900/50",
+    color: "bg-white text-cyan-600 dark:bg-cyan-950/60 dark:text-cyan-400 border-cyan-200/70 dark:border-cyan-900/50",
+    cardBg: "bg-gradient-to-br from-cyan-50/90 to-sky-50/60 border-cyan-200/80 hover:border-cyan-400",
     tags: ["Custom GPTs", "AI Agents", "Prompt Engineering", "Fine-Tuning", "RAG"],
   },
   {
@@ -54,7 +57,8 @@ const ALL_CATEGORIES = [
     slug: "digital-marketing",
     desc: "SEO, Social & PPC Campaigns",
     count: "45,000+ services",
-    color: "bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400 border-orange-100 dark:border-orange-900/50",
+    color: "bg-white text-orange-600 dark:bg-orange-950/60 dark:text-orange-400 border-orange-200/70 dark:border-orange-900/50",
+    cardBg: "bg-gradient-to-br from-orange-50/90 to-amber-50/60 border-orange-200/80 hover:border-orange-400",
     tags: ["SEO Audit", "Meta Ads", "Google Ads", "Content Strategy", "Growth"],
   },
   {
@@ -63,7 +67,8 @@ const ALL_CATEGORIES = [
     slug: "writing-translation",
     desc: "Articles, Copy & Localization",
     count: "32,000+ services",
-    color: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/50",
+    color: "bg-white text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400 border-emerald-200/70 dark:border-emerald-900/50",
+    cardBg: "bg-gradient-to-br from-emerald-50/90 to-teal-50/60 border-emerald-200/80 hover:border-emerald-400",
     tags: ["Blog Posts", "Copywriting", "Proofreading", "Translation", "Technical Docs"],
   },
   {
@@ -72,7 +77,8 @@ const ALL_CATEGORIES = [
     slug: "video-animation",
     desc: "Editing, 3D VFX & Motion Graphics",
     count: "38,000+ services",
-    color: "bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400 border-rose-100 dark:border-rose-900/50",
+    color: "bg-white text-rose-600 dark:bg-rose-950/60 dark:text-rose-400 border-rose-200/70 dark:border-rose-900/50",
+    cardBg: "bg-gradient-to-br from-rose-50/90 to-pink-50/60 border-rose-200/80 hover:border-rose-400",
     tags: ["Video Editing", "Reels & Shorts", "3D Motion", "Explainer Videos", "VFX"],
   },
   {
@@ -81,7 +87,8 @@ const ALL_CATEGORIES = [
     slug: "music-audio",
     desc: "Voice Over, Beats & Audio Mixing",
     count: "18,000+ services",
-    color: "bg-violet-50 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400 border-violet-100 dark:border-violet-900/50",
+    color: "bg-white text-violet-600 dark:bg-violet-950/60 dark:text-violet-400 border-violet-200/70 dark:border-violet-900/50",
+    cardBg: "bg-gradient-to-br from-violet-50/90 to-purple-50/60 border-violet-200/80 hover:border-violet-400",
     tags: ["Voice Over", "Sound Design", "Audio Mixing", "Podcast Editing", "Custom Beats"],
   },
   {
@@ -90,7 +97,8 @@ const ALL_CATEGORIES = [
     slug: "business-consulting",
     desc: "Strategy, Legal & Operations",
     count: "22,000+ services",
-    color: "bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400 border-sky-100 dark:border-sky-900/50",
+    color: "bg-white text-sky-600 dark:bg-sky-950/60 dark:text-sky-400 border-sky-200/70 dark:border-sky-900/50",
+    cardBg: "bg-gradient-to-br from-sky-50/90 to-blue-50/60 border-sky-200/80 hover:border-sky-400",
     tags: ["Business Plans", "Financial Models", "Pitch Decks", "HR & Hiring", "Legal Docs"],
   },
   {
@@ -99,7 +107,8 @@ const ALL_CATEGORIES = [
     slug: "data-analytics",
     desc: "Dashboards, SQL & Data Pipelines",
     count: "15,000+ services",
-    color: "bg-teal-50 text-teal-600 dark:bg-teal-950/60 dark:text-teal-400 border-teal-100 dark:border-teal-900/50",
+    color: "bg-white text-teal-600 dark:bg-teal-950/60 dark:text-teal-400 border-teal-200/70 dark:border-teal-900/50",
+    cardBg: "bg-gradient-to-br from-teal-50/90 to-emerald-50/60 border-teal-200/80 hover:border-teal-400",
     tags: ["PowerBI & Tableau", "Data Pipelines", "SQL Queries", "Web Scraping", "Analytics"],
   },
   {
@@ -108,7 +117,8 @@ const ALL_CATEGORIES = [
     slug: "finance-accounting",
     desc: "Bookkeeping, Tax & Valuations",
     count: "11,000+ services",
-    color: "bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400 border-amber-100 dark:border-amber-900/50",
+    color: "bg-white text-amber-600 dark:bg-amber-950/60 dark:text-amber-400 border-amber-200/70 dark:border-amber-900/50",
+    cardBg: "bg-gradient-to-br from-amber-50/90 to-yellow-50/60 border-amber-200/80 hover:border-amber-400",
     tags: ["Bookkeeping", "Financial Models", "Tax Preparation", "QuickBooks", "Valuations"],
   },
   {
@@ -117,7 +127,8 @@ const ALL_CATEGORIES = [
     slug: "photography",
     desc: "Product, Portraits & Retouching",
     count: "14,000+ services",
-    color: "bg-fuchsia-50 text-fuchsia-600 dark:bg-fuchsia-950/60 dark:text-fuchsia-400 border-fuchsia-100 dark:border-fuchsia-900/50",
+    color: "bg-white text-fuchsia-600 dark:bg-fuchsia-950/60 dark:text-fuchsia-400 border-fuchsia-200/70 dark:border-fuchsia-900/50",
+    cardBg: "bg-gradient-to-br from-fuchsia-50/90 to-pink-50/60 border-fuchsia-200/80 hover:border-fuchsia-400",
     tags: ["Product Photos", "Retouching", "E-commerce Shoots", "Image Clean-up", "Presets"],
   },
   {
@@ -126,7 +137,8 @@ const ALL_CATEGORIES = [
     slug: "legal-services",
     desc: "Contracts, Terms & Compliance",
     count: "8,000+ services",
-    color: "bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400 border-indigo-100 dark:border-indigo-900/50",
+    color: "bg-white text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400 border-indigo-200/70 dark:border-indigo-900/50",
+    cardBg: "bg-gradient-to-br from-indigo-50/90 to-violet-50/60 border-indigo-200/80 hover:border-indigo-400",
     tags: ["NDAs & Contracts", "Privacy Policy & GDPR", "Terms of Service", "IP & Trademark"],
   },
 ];
@@ -153,7 +165,7 @@ export default function CategoriesSection() {
               <Link
                 href={`/category/${c.slug}`}
                 key={c.slug}
-                className="bg-[#eaf4ff]/90 dark:bg-zinc-900 border border-[#cbe4fe] dark:border-zinc-800 hover:border-[#0066FF] dark:hover:border-[#3385FF] hover:bg-[#e1f0fe] rounded-2xl p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between group relative overflow-hidden"
+                className={`${c.cardBg} dark:bg-zinc-900 dark:from-zinc-900 dark:to-zinc-900 border dark:border-zinc-800 rounded-2xl p-5 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between group relative overflow-hidden`}
               >
                 <div>
                   {/* Top Row: Icon + Service count */}
@@ -161,32 +173,32 @@ export default function CategoriesSection() {
                     <div className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-transform group-hover:scale-105 shadow-xs ${c.color}`}>
                       <Icon size={19} strokeWidth={2.2} />
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
+                    <span className="text-[11px] font-semibold text-slate-600 dark:text-zinc-400">
                       {c.count}
                     </span>
                   </div>
 
                   {/* Title & Headline */}
-                  <h3 className="text-[15px] font-extrabold text-slate-900 dark:text-zinc-100 group-hover:text-[#0066FF] dark:group-hover:text-[#3385FF] transition-colors leading-tight mb-1 flex items-center justify-between">
+                  <h3 className="text-[15px] font-extrabold text-slate-900 dark:text-zinc-100 group-hover:text-[#0052ff] dark:group-hover:text-[#3385FF] transition-colors leading-tight mb-1 flex items-center justify-between">
                     <span>{c.label}</span>
-                    <ArrowRight size={14} className="text-slate-400 group-hover:text-[#0066FF] group-hover:translate-x-1 transition-all opacity-0 group-hover:opacity-100 shrink-0" />
+                    <ArrowRight size={14} className="text-slate-400 group-hover:text-[#0052ff] group-hover:translate-x-1 transition-all opacity-0 group-hover:opacity-100 shrink-0" />
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 font-medium line-clamp-1 mb-3.5">
                     {c.desc}
                   </p>
 
                   {/* Popular Service Chips (Strictly Single Line with Trim) */}
-                  <div className="flex items-center gap-1.5 pt-2.5 border-t border-[#d8ebfe] dark:border-zinc-800/80 overflow-hidden whitespace-nowrap">
+                  <div className="flex items-center gap-1.5 pt-2.5 border-t border-slate-200/60 dark:border-zinc-800/80 overflow-hidden whitespace-nowrap">
                     {c.tags.slice(0, 2).map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-[#cbe4fe] dark:border-zinc-700/60 truncate shrink-0 max-w-[115px] shadow-2xs"
+                        className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/90 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/70 dark:border-zinc-700/60 truncate shrink-0 max-w-[115px] shadow-2xs"
                       >
                         {tag}
                       </span>
                     ))}
                     {c.tags.length > 2 && (
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-[#cbe4fe] dark:border-zinc-700 shrink-0 shadow-2xs">
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200/70 dark:border-zinc-700 shrink-0 shadow-2xs">
                         +{c.tags.length - 2}
                       </span>
                     )}

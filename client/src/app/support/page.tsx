@@ -12,6 +12,7 @@ import {
     SlidersHorizontal, BookOpen, ExternalLink, ArrowRight, Mail, FileQuestion, FileText, LayoutGrid, ShieldCheck, Clock
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { freelanceApi } from "@/lib/freelance-api";
 import MarketplaceHeader from "@/app/_shared/MarketplaceHeader";
 import SharedFooter from "@/app/_shared/SharedFooter";
@@ -19,6 +20,7 @@ import { useSocket } from "@/context/ChatSocketContext";
 
 function SupportPageContent() {
     const router = useRouter();
+    const { data: session } = useSession();
     const { value: searchQuery, setValue: setSearchQuery } = useSearchParamState({ param: "q", debounceMs: 400 });
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
     const [isContactOpen, setIsContactOpen] = useState(false);
@@ -41,6 +43,7 @@ function SupportPageContent() {
     }, [chatMessages]);
 
     React.useEffect(() => {
+        if (!(session as any)?.accessToken) return;
         const loadExistingChat = async () => {
             try {
                 const tickets = await freelanceApi.getMySupportTickets();
@@ -67,12 +70,12 @@ function SupportPageContent() {
                         setIsChatOpen(true);
                     }
                 }
-            } catch (err) {
-                console.error("Failed to load existing chat", err);
+            } catch (err: any) {
+                console.warn("Could not load existing support chat:", err?.response?.status || err?.message);
             }
         };
         loadExistingChat();
-    }, []);
+    }, [(session as any)?.accessToken]);
 
     React.useEffect(() => {
         if (isChatOpen && chatMessages.length === 0) {

@@ -61,11 +61,12 @@ export default function ChatWorkspace() {
 
     // Convert shared chat messages to workroom format with strict deduplication
     const displayMessages = React.useMemo(() => {
+        const sourceMessages = chatMessages && chatMessages.length > 0 ? chatMessages : (storeMessages || []);
         const seenIds = new Set<string>();
         const seenFingerprints = new Set<string>();
-        const deduplicatedRaw: typeof chatMessages = [];
+        const deduplicatedRaw: any[] = [];
 
-        for (const msg of chatMessages) {
+        for (const msg of sourceMessages) {
             const id = msg._id?.toString() || (msg as any).id?.toString();
             if (id) {
                 if (seenIds.has(id)) continue;
@@ -76,7 +77,7 @@ export default function ChatWorkspace() {
             const sender = msg.senderId && typeof msg.senderId === 'object' ? msg.senderId : null;
             const senderIdStr = (typeof msg.senderId === 'string' ? msg.senderId : (sender as any)?._id || (sender as any)?.id || '').toString();
             const content = (msg.content || (msg as any).text || '').trim();
-            const ts = new Date(msg.createdAt || Date.now()).getTime();
+            const ts = new Date(msg.createdAt || (msg as any).timestamp || Date.now()).getTime();
             const timeSlot = Math.floor(ts / 5000); // 5s bucket
             const fingerprint = `${senderIdStr}__${content}__${timeSlot}`;
 
@@ -87,6 +88,9 @@ export default function ChatWorkspace() {
         }
 
         return deduplicatedRaw.map(msg => {
+            if (!msg._id && msg.id && (msg.text !== undefined || msg.senderName)) {
+                return msg;
+            }
             const sender = msg.senderId && typeof msg.senderId === 'object' ? msg.senderId : null;
             const senderIdStr = (typeof msg.senderId === 'string' ? msg.senderId : (sender as any)?._id || (sender as any)?.id || '').toString();
             let rawAttachments = msg.attachments || (msg as any).files || (msg as any).media || [];
@@ -181,8 +185,9 @@ export default function ChatWorkspace() {
 
             try {
                 const res = await apiClient.get<any>(`/conversations/order/${activeOrderId}`);
-                if (res.data && res.data._id) {
-                    setConversationId(res.data._id);
+                const conv = res.data?.data || res.data;
+                if (conv && conv._id) {
+                    setConversationId(conv._id);
                     return; // ✓ found exact dedicated workroom conversation
                 }
             } catch (err) {
@@ -233,7 +238,8 @@ export default function ChatWorkspace() {
 
     const handleSend = async () => {
         const text = inputValue.trim();
-        if ((!text && pendingAttachments.length === 0) || !order?._id || !conversationId || isSending) return;
+        const activeOrderId = (order as any)?._id || routeOrderId;
+        if ((!text && pendingAttachments.length === 0) || (!activeOrderId && !conversationId) || isSending) return;
 
         setInputValue("");
         const attachmentsToSend = [...pendingAttachments];
@@ -285,16 +291,33 @@ export default function ChatWorkspace() {
                     attachments: apiAttachments.length > 0 ? apiAttachments : undefined,
                     milestoneId: activeMilestoneId || undefined
                 });
-            } else if (order?._id) {
-                await freelanceApi.sendMessage(order._id, {
+            } else if (activeOrderId) {
+                await freelanceApi.sendMessage(activeOrderId, {
                     text: text,
                     role,
                     milestoneId: activeMilestoneId || undefined,
                     attachments: apiAttachments.length > 0 ? apiAttachments : undefined
                 } as any);
+                const curr = useWorkroomStore.getState().messages || [];
+                useWorkroomStore.getState().setMessages([
+                    ...curr,
+                    {
+                        id: optimisticMsg._id,
+                        text,
+                        senderId: currentUserIdStr,
+                        senderName: (session?.user as any)?.name || 'You',
+                        avatar: (session?.user as any)?.image,
+                        timestamp: optimisticMsg.createdAt,
+                        role,
+                        isCurrentUser: true,
+                        attachments: optimisticMsg.attachments,
+                        milestoneId: activeMilestoneId || undefined,
+                    } as any,
+                ]);
             }
-        } catch (err) {
+        } catch (err: any) {
             console.error("Failed to send message:", err);
+            toast.error(err?.response?.data?.message || "Failed to send message");
         } finally {
             setIsSending(false);
         }

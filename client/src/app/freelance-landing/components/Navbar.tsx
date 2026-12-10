@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import {
   X,
   Menu,
@@ -21,6 +21,7 @@ export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const { data: session } = useSession();
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     setMounted(true);
@@ -92,7 +93,11 @@ export default function Navbar() {
           {/* Find Freelancers */}
           <Link
             href="/browse-freelancers"
-            className="text-[14.5px] font-semibold text-slate-700 dark:text-zinc-200 hover:text-[#0066FF] dark:hover:text-blue-400 transition-colors"
+            className={`text-[14.5px] transition-colors ${
+              pathname?.startsWith("/browse-freelancers")
+                ? "text-[#0066FF] dark:text-blue-400 font-bold"
+                : "font-semibold text-slate-700 dark:text-zinc-200 hover:text-[#0066FF] dark:hover:text-blue-400"
+            }`}
           >
             Find Freelancers
           </Link>
@@ -100,7 +105,11 @@ export default function Navbar() {
           {/* Find Projects */}
           <Link
             href="/browse-projects"
-            className="text-[14.5px] font-semibold text-slate-700 dark:text-zinc-200 hover:text-[#0066FF] dark:hover:text-blue-400 transition-colors"
+            className={`text-[14.5px] transition-colors ${
+              pathname?.startsWith("/browse-projects")
+                ? "text-[#0066FF] dark:text-blue-400 font-bold"
+                : "font-semibold text-slate-700 dark:text-zinc-200 hover:text-[#0066FF] dark:hover:text-blue-400"
+            }`}
           >
             Find Projects
           </Link>
@@ -129,16 +138,6 @@ export default function Navbar() {
                 >
                   <span className="text-slate-900 dark:text-white font-semibold mb-0.5 group-hover/item:text-[#0066FF] transition-colors">For Freelancers</span>
                   <span className="text-[12px] text-slate-500 dark:text-zinc-400 font-normal">Publish gigs, offer services &amp; get paid reliably</span>
-                </Link>
-                <Link
-                  href="/escrow-agreement"
-                  className="p-3 text-[14px] text-slate-700 dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-zinc-800/70 hover:text-[#0066FF] rounded-xl transition-colors font-medium flex flex-col group/item"
-                >
-                  <span className="text-slate-900 dark:text-white font-semibold mb-0.5 group-hover/item:text-[#0066FF] transition-colors flex items-center gap-1.5">
-                    <ShieldCheck size={15} className="text-emerald-600" />
-                    <span>Safe Escrow Protection</span>
-                  </span>
-                  <span className="text-[12px] text-slate-500 dark:text-zinc-400 font-normal">Funds locked until you approve final delivery</span>
                 </Link>
               </div>
             </div>
@@ -339,7 +338,11 @@ export default function Navbar() {
               <Link
                 href="/browse-freelancers"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2.5 text-[13.5px] font-medium text-slate-700 dark:text-zinc-300 hover:text-[#0066FF] hover:bg-slate-50 dark:hover:bg-zinc-900 rounded-xl transition-colors"
+                className={`flex items-center gap-2.5 px-3 py-2.5 text-[13.5px] rounded-xl transition-colors ${
+                  pathname?.startsWith("/browse-freelancers")
+                    ? "font-bold text-[#0066FF] dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40"
+                    : "font-medium text-slate-700 dark:text-zinc-300 hover:text-[#0066FF] hover:bg-slate-50 dark:hover:bg-zinc-900"
+                }`}
               >
                 <Sparkles size={15} className="text-blue-500" />
                 <span>Find Freelancers</span>
@@ -348,7 +351,11 @@ export default function Navbar() {
               <Link
                 href="/browse-projects"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2.5 text-[13.5px] font-medium text-slate-700 dark:text-zinc-300 hover:text-[#0066FF] hover:bg-slate-50 dark:hover:bg-zinc-900 rounded-xl transition-colors"
+                className={`flex items-center gap-2.5 px-3 py-2.5 text-[13.5px] rounded-xl transition-colors ${
+                  pathname?.startsWith("/browse-projects")
+                    ? "font-bold text-[#0066FF] dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40"
+                    : "font-medium text-slate-700 dark:text-zinc-300 hover:text-[#0066FF] hover:bg-slate-50 dark:hover:bg-zinc-900"
+                }`}
               >
                 <Layers size={15} className="text-indigo-500" />
                 <span>Find Projects</span>

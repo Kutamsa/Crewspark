@@ -6,18 +6,11 @@ const Authlayout: React.FC<{ children: React.ReactNode }> = ({ children }: { chi
             {/* ── Left Section: Visual Hero Section (50% on desktop) ── */}
             <div className="hidden lg:flex lg:w-1/2 h-full relative shrink-0 overflow-hidden bg-slate-900 border-r border-slate-200/80 dark:border-zinc-800">
                 <img
-                    src="/freelance/loginleft.png?v=4"
+                    src="/freelance/login-workspace.jpg"
                     className="w-full h-full object-cover object-center select-none"
-                    alt="CrewSpark workspace"
+                    alt="Developer workspace"
                 />
-                {/* CSS Overlay for CrewSpark Logo on Laptop Screen */}
-                <div 
-                    className="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center select-none pointer-events-none tracking-tight font-sans"
-                    style={{ left: '68.77%', top: '57.1%', fontSize: '28px' }}
-                >
-                    <span className="font-semibold text-[#0091FF]">Crew</span>
-                    <span className="font-semibold text-[#0052ff]">Spark</span>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent pointer-events-none" />
             </div>
 
             {/* ── Right Section: Auth Form Container (50% on desktop, 100% on mobile) ── */}
