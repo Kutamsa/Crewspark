@@ -298,15 +298,11 @@ export class UsersController {
 
   @Get('suggestions')
   async getSuggestions(
-    @Req() req,
-    @Query('limit') limit?: string,
-    @Query('page') page?: string,
+    @Req() _req,
+    @Query('limit') _limit?: string,
+    @Query('page') _page?: string,
   ) {
     return { users: [], total: 0 };
-
-      limit ? parseInt(limit) : 10,
-      page ? parseInt(page) : 1,
-    );
   }
 
   @Get('blocked')
