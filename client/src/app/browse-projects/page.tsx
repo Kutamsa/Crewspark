@@ -348,7 +348,7 @@ interface ProjectDisplayItem {
     setCurrentPage(1);
   };
 
-  const isLoggedIn = status === "authenticated" || !!session?.user;
+  const isLoggedIn = status === "authenticated" || Boolean((session as any)?.user);
 
   const pageContent = (
     <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
