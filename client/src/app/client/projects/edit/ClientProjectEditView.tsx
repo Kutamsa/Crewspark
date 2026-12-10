@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import apiClient from "@/lib/api-client";
+import { freelanceApi } from "@/lib/freelance-api";
 import { CATEGORIES } from "@/app/_shared/constants";
 import {
   ArrowLeft,
