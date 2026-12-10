@@ -1,0 +1,26 @@
+[
+  {
+    "name": "surya spandam",
+    "role": "ADMIN",
+    "hash": "c1f38a9e0b917cf75a341bd586666eddaa47a36659416a81feb216b6451d772f",
+    "rawSnippet": "1a58638e43f1c5e6fcc7",
+    "primary": "suryasanku800@gmail.com",
+    "fallback": "<<FAIL>>"
+  },
+  {
+    "name": "Rahul Satvik",
+    "role": "SUPER_ADMIN",
+    "hash": "7f56735552026a4386d921d5ba0cf365d4eca650741a8645d0875d0b48f77271",
+    "rawSnippet": "268351b598dbfcf09bb5",
+    "primary": "<<FAIL>>",
+    "fallback": "admin@crewspark.com"
+  },
+  {
+    "name": "Super Admin",
+    "role": "SUPER_ADMIN",
+    "hash": "ccb600dc6fbe6c440320cf13b476f99a80c0c1f0506f7dae427769d3313b7efb",
+    "rawSnippet": "258d7b9191026121376e",
+    "primary": "admin@crewspark.com",
+    "fallback": "<<FAIL>>"
+  }
+]
