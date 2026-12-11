@@ -41,6 +41,4 @@ npm run dev
 
 ---
 
-## Migration Documentation
-All details regarding the decoupling from the original monorepo can be found in [MIGRATION_LOG.md](./MIGRATION_LOG.md).
 
