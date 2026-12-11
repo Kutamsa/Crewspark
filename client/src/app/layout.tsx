@@ -125,6 +125,7 @@ export const metadata: Metadata = {
 import AgentationWrapper from "@/components/AgentationWrapper";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getLocale } from 'next-intl/server';
+import { Analytics } from "@vercel/analytics/next";
 
 export default async function RootLayout({
   children,
@@ -170,6 +171,7 @@ export default async function RootLayout({
             </ReactQueryProvider>
           </SessionProvider>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
